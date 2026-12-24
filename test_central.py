@@ -43,6 +43,15 @@ class TestCentral(unittest.TestCase):
             with patch.object(r, "clipboard_clear"), patch.object(r, "clipboard_append") as copia:
                 clicar(r, "Copiar pedido")
                 copia.assert_not_called()
+                with patch.object(c.subprocess, "Popen") as abrir:
+                    clicar(r, "Projetos")
+                    abrir.assert_called_once()
+                    self.assertEqual(
+                        abrir.call_args.args[0],
+                        [c.sys.executable, "-I", "-X", "utf8", str(c.BASE / "painel.py")],
+                    )
+                    self.assertTrue((c.BASE / "painel.py").is_file())
+                    self.assertEqual(abrir.call_args.kwargs["cwd"], c.BASE)
                 clicar(r, "Tema escuro")
                 clicar(r, "Escolher pasta")
                 clicar(r, "+ Nova")

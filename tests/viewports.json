@@ -1,0 +1,92 @@
+{
+  "unit": "CSS pixels",
+  "physical_devices_verified": false,
+  "viewports": [
+    {
+      "name": "mobile-small",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "name": "mobile",
+      "width": 360,
+      "height": 800
+    },
+    {
+      "name": "mobile-modern",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "mobile-large",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "name": "tablet-portrait",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "tablet-large",
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "name": "tablet-landscape",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "name": "notebook-short",
+      "width": 1024,
+      "height": 600
+    },
+    {
+      "name": "notebook-hd",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "notebook-16-10",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "notebook-common",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "name": "desktop-16-10",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "desktop-scaled",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "name": "desktop-full-hd",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "name": "desktop-qhd",
+      "width": 2560,
+      "height": 1440
+    },
+    {
+      "name": "desktop-4k",
+      "width": 3840,
+      "height": 2160
+    }
+  ],
+  "additional_checks": [
+    "200% text",
+    "orientation",
+    "breakpoint boundaries",
+    "current user viewport"
+  ]
+}

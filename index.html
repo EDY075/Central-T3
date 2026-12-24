@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Central T3 • Projetos</title>
+    <link rel="stylesheet" href="/ui.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <b><span class="mark">E</span> Central T3</b>
+        <div class="actions">
+          <span id="demo" hidden>Dados fictícios · Sessão temporária</span
+          ><button id="quota" hidden>Atualizar cota</button
+          ><button id="launch" hidden>Abrir T3 Code ↗</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <small id="ambiente">CENTRAL T3</small>
+          <h1>Meus projetos</h1>
+          <p id="usage">Consultando a cota do Codex…</p>
+        </div>
+        <button id="check">Executar auditoria</button>
+      </section>
+      <p id="msg" role="status" aria-live="polite">Carregando inventário…</p>
+      <nav id="counts" aria-label="Filtros"></nav>
+      <div class="layout">
+        <aside>
+          <h2>Projetos</h2>
+          <input
+            type="search"
+            placeholder="Buscar projeto ou cliente"
+            id="search"
+            aria-label="Buscar projeto ou cliente"
+          />
+          <select id="filter" aria-label="Filtrar por etapa"></select>
+          <p id="amount"></p>
+          <button class="light" id="clear" hidden>Limpar filtros</button>
+          <div id="list"></div>
+          <button class="light" hidden id="archive">Históricos arquivados</button>
+        </aside>
+        <article id="project" hidden>
+          <div class="title">
+            <div>
+              <small id="kind"></small>
+              <h2 id="name"></h2>
+            </div>
+            <span class="tag" id="git"></span>
+          </div>
+          <p id="path"></p>
+          <div id="alerts"></div>
+          <section>
+            <h3>Memória do projeto</h3>
+            <p>Registre a decisão e o próximo passo. Não inclua senhas ou dados pessoais.</p>
+            <form id="memory">
+              <div class="pair">
+                <label
+                  >Cliente ou grupo<input
+                    id="cliente"
+                    maxlength="120"
+                    placeholder="Nome curto ou apelido" /></label
+                ><label>Etapa<select id="status"></select></label>
+              </div>
+              <label
+                >Próximo passo<input
+                  id="proximo"
+                  maxlength="400"
+                  placeholder="O que precisa acontecer agora?"
+              /></label>
+              <label
+                >Decisão ou resultado<textarea
+                  id="nota"
+                  rows="3"
+                  maxlength="4000"
+                  placeholder="O que foi feito e como foi verificado?"
+                ></textarea>
+              </label>
+              <div class="actions">
+                <button id="save">Salvar registro</button
+                ><button type="button" id="reset" class="light">Desfazer edição</button>
+              </div>
+            </form>
+            <details>
+              <summary id="historyTitle">Histórico</summary>
+              <div id="history"></div>
+            </details>
+          </section>
+          <section>
+            <h3>Preparar pedido</h3>
+            <p>
+              O pedido usa o próximo passo e a anotação visíveis. Revise antes de colar na conversa do
+              projeto.
+            </p>
+            <label>Rotina<select id="mode"></select></label
+            ><label
+              >Objetivo<textarea
+                id="goal"
+                rows="2"
+                maxlength="1500"
+                placeholder="Se ficar em branco, será usado o próximo passo."
+              ></textarea>
+            </label>
+            <button id="copy">Copiar pedido</button>
+            <p id="feedback" role="status"></p>
+            <details>
+              <summary>Trabalhar em paralelo neste PC</summary>
+              <p>
+                Escolha “Planejar em paralelo” e copie o pedido para o Codex. Para duas frentes de
+                edição, escolha uma nova árvore de trabalho Git por conversa no T3. Use até três
+                subagentes no total. Sem Git, faça uma edição por vez.
+              </p>
+            </details>
+          </section>
+        </article>
+        <article id="empty" hidden>
+          <h2 id="emptyTitle">Nenhum resultado</h2>
+          <p id="emptyHelp"></p>
+        </article>
+      </div>
+      <footer>
+        <h3>Histórico de auditorias</h3>
+        <p id="time"></p>
+        <p>
+          A leitura considera apenas a raiz de cada projeto em <span id="fonte"></span>. Confira cada
+          alerta no contexto do projeto. Nenhum teste ou comando do projeto é executado.
+        </p>
+        <details>
+          <summary>Últimas 12 leituras</summary>
+          <div id="runs"></div>
+        </details>
+      </footer>
+    </main>
+  </body>
+</html>

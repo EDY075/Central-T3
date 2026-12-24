@@ -1,16 +1,16 @@
 """Atalhos locais para a rotina de projetos."""
 import json
-from copy import deepcopy
-from textwrap import shorten
 import os
-from pathlib import Path
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
 import tkinter as tk
-from tkinter import messagebox, filedialog, ttk
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from datetime import datetime
+from pathlib import Path
 from tempfile import NamedTemporaryFile
+from textwrap import shorten
+from tkinter import filedialog, messagebox, ttk
 
 BASE = Path(__file__).resolve().parent
 APP = Path(os.environ["LOCALAPPDATA"]) / "Programs/t3code/T3 Code (Beta).exe"
@@ -89,7 +89,7 @@ def iniciar():
 
 
 ARQUIVO = Path(os.environ["LOCALAPPDATA"]) / "EdyT3/Central/preferencias.json"
-PADRAO = dict(escuro=False, salvar=False, projetos=[], favoritas=[], rotinas={}, historico=[])
+PADRAO = {"escuro": False, "salvar": False, "projetos": [], "favoritas": [], "rotinas": {}, "historico": []}
 
 
 def carregar():
@@ -399,7 +399,7 @@ def tela():
             janela.destroy()
         aviso.set("Copiado. Confira o projeto e o modo Supervisionado antes de enviar.")
         if registrar and dados["salvar"]:
-            item = dict(data=datetime.now().strftime("%d/%m/%Y %H:%M"), nome=nome.get(), pedido=pedido)
+            item = {"data": datetime.now().strftime("%d/%m/%Y %H:%M"), "nome": nome.get(), "pedido": pedido}
             if not salvar(historico=[item, *dados["historico"]][:30]):
                 aviso.set("Pedido copiado, mas o histórico não foi atualizado.")
 
@@ -466,7 +466,16 @@ def tela():
         mostrar()
 
     fim = linha(painel)
+
+    def abrir_painel():
+        try:
+            subprocess.Popen([sys.executable, "-I", "-X", "utf8", str(BASE / "painel.py")],
+                             cwd=BASE, creationflags=subprocess.CREATE_NO_WINDOW)
+        except OSError as exc:
+            messagebox.showerror("Central T3", str(exc))
+
     botao(fim, "Histórico", historico, "left")
+    botao(fim, "Projetos", abrir_painel, "left")
     botao(fim, "Copiar pedido", preparar, principal=True)
     botao(fim, "Prévia (Ctrl+P)", lambda: preparar(True))
     raiz.bind("<Control-p>", lambda evento: preparar(True))

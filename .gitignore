@@ -4,3 +4,24 @@ __pycache__/
 .env*
 preferencias.json
 *.log
+
+# Estado privado do ambiente e arquivos gerados
+/data/
+/runtime/
+/rotinas.py
+/docs/*
+!/docs/validacao.md
+/tests/*
+!/tests/validar.py
+!/tests/layout.cjs
+!/tests/viewports.json
+!/tests/capturas.cjs
+*.db
+*.db-*
+*.sqlite*
+*.bak
+node_modules/
+*.lnk
+*.exe
+raiz.local.txt
+.ruff_cache/
